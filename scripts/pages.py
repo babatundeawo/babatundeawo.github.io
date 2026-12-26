@@ -35,46 +35,21 @@ AREAS = [
      ["School development", "Programme management", "Mentoring", "Training"], "experience.html#consultancy", "See the consultancy work"),
 ]
 
+# Newest start date first.
 CURRENT = [
-    ("Jan 2025 — Present", "Employment", "STEM Teacher", "Teaching Service Commission (TESCOM), Oyo State", TESCOM,
-     "Anglican Grammar School, Akinyele, Ibadan",
-     ["Teach Physics, Mathematics, Basic Science and ICT.",
-      "Use experiments, visual demonstrations and problem-based learning.",
-      "Run extracurricular coding and robotics; students have earned awards in regional STEM competitions."]),
-    ("Jan 2022 — Present", "Consultancy", "Lead Consultant", "Techbase Consultant Services", "https://techbasengr.com.ng/",
-     "Ibadan",
-     ["Lead STEM, coding, robotics and technology consultancy for schools and individuals.",
-      "Design curricula in Python, Scratch, web development, robotics and physical computing.",
-      "Build school websites, records systems and learning platforms."]),
-    ("Jan 2022 — Present", "Consultancy", "Lead Consultant and STEM Educator", "Knowledge Base International Schools",
-     "https://kbischools.com.ng/", "Ibadan",
-     ["Lead an integrated Mathematics, Physics and ICT curriculum.",
-      "Guide school leadership and teachers on technology-enabled learning, school development and student welfare.",
-      "Contributed to a 15% increase in enrolment in the first year."]),
-    ("Feb 2026 — Present", "Volunteer", "Programs Associate", "STEM for Development", "https://stemfordevelopment.org/",
-     "Strategic Programs Unit",
-     ["Support strategic programme work with a distributed, international team."]),
-    ("2026 — Present", "Volunteer", "Youth Teacher", "RCCG Kingdom Diplomats", "https://rccgkingdomdiplomats.github.io/",
-     "Ibadan",
-     ["Teach the Workers-in-Training, Believers' and Baptismal classes.",
-      "Volunteer STEM educator since March 2024, teaching Python, Scratch and web skills."]),
+    ('Feb 2026 — Present', 'Volunteer', 'Programs Associate', 'STEM for Development', 'https://stemfordevelopment.org/', 'Strategic Programs Unit', ['Support strategic programme work with a distributed, international team.']),
+    ('2026 — Present', 'Volunteer', 'Youth Teacher', 'RCCG Kingdom Diplomats', 'https://rccgkingdomdiplomats.github.io/', 'Ibadan', ["Teach the Workers-in-Training, Believers' and Baptismal classes.", 'Volunteer STEM educator since March 2024, teaching Python, Scratch and web skills.']),
+    ('Jan 2025 — Present', 'Employment', 'STEM Teacher', 'Teaching Service Commission (TESCOM), Oyo State', 'https://oyostate.gov.ng/category/oyo-state-post-primary-schools-teaching-service-commission-tescom/', 'Anglican Grammar School, Akinyele, Ibadan', ['Teach Physics, Mathematics, Basic Science and ICT.', 'Use experiments, visual demonstrations and problem-based learning.', 'Run extracurricular coding and robotics; students have earned awards in regional STEM competitions.']),
+    ('Jan 2022 — Present', 'Consultancy', 'Lead Consultant', 'Techbase Consultant Services', 'https://techbasengr.com.ng/', 'Ibadan', ['Lead STEM, coding, robotics and technology consultancy for schools and individuals.', 'Design curricula in Python, Scratch, web development, robotics and physical computing.', 'Build school websites, records systems and learning platforms.']),
+    ('Jan 2022 — Present', 'Consultancy', 'Lead Consultant and STEM Educator', 'Knowledge Base International Schools', 'https://kbischools.com.ng/', 'Ibadan', ['Lead an integrated Mathematics, Physics and ICT curriculum.', 'Guide school leadership and teachers on technology-enabled learning, school development and student welfare.', 'Contributed to a 15% increase in enrolment in the first year.']),
 ]
 
 EARLIER = [
-    ("2017 — 2022", "Employment", "Head of Training and Programs", "Techbridge Consulting Limited", None, "Lagos",
-     ["Led robotics, coding and digital-skills programmes and managed the team.",
-      "Developed curricula; contributed to 80% customer growth."]),
-    ("2016 — 2019", "National programme", "Physics and ICT Instructor", "Federal Government NTeach Programme", None, "Ibadan",
-     ["Taught secondary Physics and ICT using visual learning strategies."]),
-    ("2017 — 2018", "Research", "Research Assistant", "University of Ibadan", None, "Atmospheric physics",
-     ["Estimated all-sky direct solar irradiance from MODIS satellite data at 11 sites in Nigeria."]),
-    ("2015 — 2016", "Employment", "Data Analyst", "International Institute of Tropical Agriculture (IITA)",
-     "https://iita.org/", "Socio-Economics Unit, Ibadan",
-     ["Analysed farmer survey and climate-resilience data for West African countries with SPSS."]),
-    ("2014 — 2015", "National service", "Teacher and Fellowship President", "National Youth Service Corps", None,
-     "Akwa Ibom State",
-     ["Named Best NYSC Teacher, Akwa Ibom, 2014/2015.",
-      "Served as President of the Redeemed Christian Corpers' Fellowship, Ikot Ekpene."]),
+    ('2017 — 2018', 'Research', 'Research Assistant', 'University of Ibadan', None, 'Atmospheric physics', ['Estimated all-sky direct solar irradiance from MODIS satellite data at 11 sites in Nigeria.']),
+    ('2017 — 2022', 'Employment', 'Head of Training and Programs', 'Techbridge Consulting Limited', None, 'Lagos', ['Led robotics, coding and digital-skills programmes and managed the team.', 'Developed curricula; contributed to 80% customer growth.']),
+    ('2016 — 2019', 'National programme', 'Physics and ICT Instructor', 'Federal Government NTeach Programme', None, 'Ibadan', ['Taught secondary Physics and ICT using visual learning strategies.']),
+    ('2015 — 2016', 'Employment', 'Data Analyst', 'International Institute of Tropical Agriculture (IITA)', 'https://iita.org/', 'Socio-Economics Unit, Ibadan', ['Analysed farmer survey and climate-resilience data for West African countries with SPSS.']),
+    ('2014 — 2015', 'National service', 'Teacher and Fellowship President', 'National Youth Service Corps', None, 'Akwa Ibom State', ['Taught Physics and ICT with visual aids.', "Served as President of the Redeemed Christian Corpers' Fellowship, Ikot Ekpene."]),
 ]
 
 # The six projects with their own case study page.
@@ -195,12 +170,17 @@ def showcase(c):
 def role_item(r, full=True):
     when, kind, title, org, link, place, points = r
     org_html = f'<a href="{link}" target="_blank" rel="noopener noreferrer">{org}<span class="sr-only"> (opens in new tab)</span></a>' if link else org
-    body = "<ul>" + "".join(f"<li>{p}</li>" for p in points) + "</ul>" if full else ""
-    now = '<span class="badge badge--now">Current</span>' if "Present" in when else ""
-    return f'''<li class="role reveal">
-            <div class="role__when"><span>{when}</span>{now}<span class="badge">{kind}</span></div>
-            <div><h3>{title} <span class="role__org">{org_html}</span></h3>
-            <p class="role__place">{place}</p>{body}</div>
+    body = '<ul class="role__points">' + "".join(f"<li>{p}</li>" for p in points) + "</ul>" if full else ""
+    now = " role--now" if "Present" in when else ""
+    start, end = when.split(" — ")
+    return f'''<li class="role{now} reveal">
+            <p class="role__when"><span class="role__start">{start}</span><span class="role__end">to {end.replace("Present", "present")}</span></p>
+            <div class="role__card">
+              <p class="role__kind">{kind}</p>
+              <h3>{title}</h3>
+              <p class="role__org">{org_html}</p>
+              <p class="role__place">{icon("i-map-pin")}{place}</p>{body}
+            </div>
           </li>'''
 
 
@@ -273,7 +253,6 @@ def home():
         <ul class="ticks reveal">
           <li>Selected as Programs Associate, STEM for Development (2026)</li>
           <li>Certificate of Appreciation, Rise Conference 1.0 (2024)</li>
-          <li>Best NYSC Teacher, Akwa Ibom State (2014/2015)</li>
           <li>M.Sc. irradiance model: 19.7% annual RMSD, against 31.5% for NASA SSE</li>
         </ul>''', sunken=True)
     research_band = section(f'''<div class="band reveal">

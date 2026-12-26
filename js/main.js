@@ -34,7 +34,7 @@
   var THEME_KEY = "ba-theme";
   var themeToggle = $("[data-theme-toggle]");
   var systemDark = window.matchMedia("(prefers-color-scheme: dark)");
-  var THEME_COLORS = { light: "#f7f5ef", dark: "#0b1220" };
+  var THEME_COLORS = { light: "#f7f5f0", dark: "#07110f" };
 
   function currentTheme() {
     return root.getAttribute("data-theme") || (systemDark.matches ? "dark" : "light");

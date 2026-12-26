@@ -215,8 +215,8 @@ def page(name, title, desc, main, crumb=None, root=False, noindex=False, main_cl
   <meta http-equiv="Content-Security-Policy" content="{csp}">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5ef">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1220">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5f0">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07110f">
   <meta name="author" content="{NAME}">
 {seo}  <link rel="icon" href="{pre}favicon.ico" sizes="48x48">
   <link rel="icon" href="{pre}assets/icons/favicon.svg" type="image/svg+xml">
