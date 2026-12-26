@@ -1669,6 +1669,19 @@ textarea { resize: vertical; }
   .swipe-hint b { display: block; height: 100%; background: var(--primary); transform-origin: left; transform: scaleX(var(--p, 0.2)); }
 }
 
+@media (max-width: 40rem) {
+  .pin { min-width: 0; max-width: 100%; }
+  .is-pinned .pin__stick { position: sticky; }
+  .is-pinned :is(.showcases, .casegrid, .resources, .areas, .edu-list, .cols, .creds) { overflow-x: hidden; scroll-snap-type: none; margin-inline: calc(50% - 50vw); padding-inline: calc(50vw - 50%); max-width: none; }
+  .pin__stick .section__head { margin-bottom: var(--space-3); }
+  .pin__stick .section__head h2 { font-size: var(--step-3); }
+  /* Shorter project cards, so a whole card fits on the screen while it is held. */
+  .is-pinned .showcase { gap: var(--space-3); }
+  .is-pinned .showcase .kicker, .is-pinned .showcase .tags, .is-pinned .showcase .pb > div + div { display: none; }
+  .is-pinned .showcase h3 { font-size: var(--step-2); }
+  .is-pinned .showcase .pb dd { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+}
+
 @media (max-width: 40rem) and (prefers-reduced-motion: no-preference) {
   .js .strip { overflow: hidden; }
   .js .strip__list { flex-wrap: nowrap; justify-content: flex-start; white-space: nowrap; overflow: hidden; position: relative; }

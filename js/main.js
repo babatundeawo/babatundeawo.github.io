@@ -190,6 +190,84 @@
     update();
   });
 
+  /* On phones, scrolling down drives each card group sideways. The group stays put until
+     the last card has arrived, then the page moves on. Groups too tall for the screen
+     keep the ordinary finger swipe. */
+  (function () {
+    if (reduceMotion || !window.matchMedia) return;
+    var narrow = window.matchMedia("(max-width: 40rem)");
+    var pins = [], width = window.innerWidth;
+
+    function build() {
+      if (!narrow.matches) return;
+      var header = document.querySelector(".site-header");
+      var top = header ? header.offsetHeight : 64;
+      $$(SWIPE).forEach(function (list) {
+        var hint = list.nextElementSibling;
+        if (!hint || !hint.classList.contains("swipe-hint")) return;
+        var pin = document.createElement("div"), stick = document.createElement("div");
+        pin.className = "pin"; stick.className = "pin__stick";
+        list.parentNode.insertBefore(pin, list);
+        pin.appendChild(stick); stick.appendChild(list); stick.appendChild(hint);
+        pin.classList.add("is-pinned");
+        var max = list.scrollWidth - list.clientWidth;
+        var height = stick.offsetHeight;
+        var room = window.innerHeight - top;
+        if (max < 8 || height > room) {
+          pin.classList.remove("is-pinned");
+          pins.push({ pin: pin, list: list, hint: hint });
+          return;
+        }
+        var offset = top + Math.max(0, (room - height) / 2);
+        stick.style.top = offset + "px";
+        pin.style.height = (height + max) + "px";
+        // Keep the section heading on screen too, when there is room for it.
+        var head = pin.previousElementSibling;
+        if (head && head.classList.contains("section__head")) {
+          stick.insertBefore(head, list);
+          if (stick.offsetHeight > room) { pin.parentNode.insertBefore(head, pin); head = null; }
+          else {
+            head.classList.add("is-in");
+            height = stick.offsetHeight;
+            offset = top + Math.max(0, (room - height) / 2);
+            stick.style.top = offset + "px";
+          }
+        } else { head = null; }
+        pin.style.height = (height + max) + "px";
+        hint.firstChild.textContent = "Keep scrolling";
+        pins.push({ pin: pin, list: list, hint: hint, head: head, max: max, offset: offset });
+      });
+      drive();
+    }
+
+    function clear() {
+      pins.forEach(function (p) {
+        if (p.head) p.pin.parentNode.insertBefore(p.head, p.pin);
+        p.pin.parentNode.insertBefore(p.list, p.pin);
+        p.pin.parentNode.insertBefore(p.hint, p.pin);
+        p.pin.remove();
+        p.hint.firstChild.textContent = "Swipe";
+      });
+      pins = [];
+    }
+
+    function drive() {
+      pins.forEach(function (p) {
+        if (!p.max) return;
+        var done = p.offset - p.pin.getBoundingClientRect().top;
+        p.list.scrollLeft = Math.max(0, Math.min(p.max, done));
+      });
+    }
+
+    window.addEventListener("scroll", drive, { passive: true });
+    window.addEventListener("resize", function () {
+      // Phone toolbars change the height while scrolling; rebuild only when the width changes.
+      if (window.innerWidth === width) return;
+      width = window.innerWidth; clear(); build();
+    });
+    if (document.readyState === "complete") build(); else window.addEventListener("load", build);
+  })();
+
   /* The highlight strip glides sideways as the page scrolls (phones only, via CSS). */
   var strip = document.querySelector(".strip__list");
   if (strip && !reduceMotion) {
