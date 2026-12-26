@@ -1400,3 +1400,22 @@ em { font-style: normal; }
 .creds__group { margin: var(--space-5) 0 var(--space-3); font-size: 1.15rem; }
 .creds .card { display: flex; flex-direction: column; gap: var(--space-2); }
 .creds__link { margin-top: auto; padding-top: var(--space-2); }
+
+/* Proof strip */
+.proof { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(45%, 12rem), 1fr)); gap: var(--space-4); padding: var(--space-5) 0; border-block: var(--border); }
+.proof strong { display: block; font-family: var(--font-display); font-size: var(--step-4); line-height: 1.1; color: var(--ink); }
+.proof span { color: var(--muted); }
+
+/* Numbered builds, with the first one wide */
+.featured--index { counter-reset: build; }
+.featured--index .card { counter-increment: build; }
+.featured--index .card::after { content: counter(build, decimal-leading-zero) / ""; position: absolute; top: var(--space-3); right: var(--space-4); font-family: var(--font-display); font-size: 1.1rem; color: var(--accent-ink); }
+.featured--index h3 { padding-right: 2rem; }
+@media (min-width: 46rem) { .featured--index .card:first-child { grid-column: 1 / -1; } }
+
+/* What I'm doing now */
+.now { margin-top: var(--space-6); padding-top: var(--space-5); border-top: var(--border); }
+.now dl { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); margin-block: var(--space-4) var(--space-5); }
+.now dt { font-weight: 600; color: var(--accent-ink); }
+.now dd { margin: 0; }
+@media (min-width: 46rem) { .featured--two { grid-template-columns: repeat(2, 1fr); } }
