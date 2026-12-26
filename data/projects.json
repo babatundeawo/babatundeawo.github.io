@@ -18,6 +18,11 @@
       "blurb": "Focused sites, guides and utilities, each doing one job well."
     },
     {
+      "id": "apps",
+      "title": "Everyday web apps",
+      "blurb": "Small, focused apps built with web standards."
+    },
+    {
       "id": "exercises",
       "title": "Class exercises",
       "blurb": "Small starter projects from teaching sessions. Code only, no live site."
@@ -29,14 +34,14 @@
       "tier": "flagship",
       "account": "kbi",
       "title": "School Fee Payment Portal",
-      "summary": "Fee and school-information portal for Knowledge Base International Schools. Parents see itemised fees and payments, staff see who has paid, and the owner sees the whole school's finances and runs data imports. Real accounts on Firebase.",
+      "summary": "Fee and school-information portal for Knowledge Base International Schools. Parents see itemised fees and payments, staff see who has paid, and the owner sees the whole school's finances and runs data imports. Real accounts on Firebase. Private school system.",
       "tags": [
         "JavaScript",
         "Firebase",
         "Python"
       ],
-      "live": "https://school-fee-portal-4f0e6.web.app/",
-      "repo": "https://github.com/kbischool/school-fee-portal"
+      "live": null,
+      "repo": null
     },
     {
       "rank": 2,
@@ -67,7 +72,21 @@
       "repo": "https://github.com/termbook/termbook.github.io"
     },
     {
-      "rank": 4,
+      "tier": "flagship",
+      "account": "rccg",
+      "title": "Kingdom Diplomats Church Platform",
+      "summary": "Public church website with a members and administrators portal for RCCG Kingdom Diplomats Zonal HQ. Access rules for the database are generated from one permissions file.",
+      "tags": [
+        "React",
+        "TypeScript",
+        "Firebase"
+      ],
+      "live": "https://rccgkingdomdiplomats.github.io/",
+      "repo": "https://github.com/rccgkingdomdiplomats/rccgkingdomdiplomats.github.io",
+      "rank": 4
+    },
+    {
+      "rank": 5,
       "tier": "flagship",
       "account": "agrictool",
       "title": "RAISSAT Digital Food Systems Platform",
@@ -80,7 +99,7 @@
       "repo": "https://github.com/agrictool/agrictool.github.io"
     },
     {
-      "rank": 5,
+      "rank": 6,
       "tier": "flagship",
       "account": "personal",
       "title": "Playbase",
@@ -94,7 +113,7 @@
       "repo": "https://github.com/babatundeawo/playbase"
     },
     {
-      "rank": 6,
+      "rank": 7,
       "tier": "flagship",
       "account": "personal",
       "title": "ISCGS Register",
@@ -108,7 +127,7 @@
       "repo": "https://github.com/babatundeawo/ilado-school-dashboard"
     },
     {
-      "rank": 7,
+      "rank": 8,
       "tier": "flagship",
       "account": "personal",
       "title": "RCCG Training Portal",
@@ -122,7 +141,7 @@
       "repo": "https://github.com/babatundeawo/rccg-training-portal"
     },
     {
-      "rank": 8,
+      "rank": 9,
       "tier": "products",
       "account": "personal",
       "title": "Global Warming Explorer",
@@ -136,7 +155,7 @@
       "repo": "https://github.com/babatundeawo/globalwarming"
     },
     {
-      "rank": 9,
+      "rank": 10,
       "tier": "products",
       "account": "personal",
       "title": "Attendance Register",
@@ -150,7 +169,7 @@
       "repo": "https://github.com/babatundeawo/attendance"
     },
     {
-      "rank": 10,
+      "rank": 11,
       "tier": "products",
       "account": "personal",
       "title": "Deploybase",
@@ -164,7 +183,7 @@
       "repo": "https://github.com/babatundeawo/deploybase"
     },
     {
-      "rank": 11,
+      "rank": 12,
       "tier": "products",
       "account": "personal",
       "title": "Daily Greetings",
@@ -178,7 +197,7 @@
       "repo": "https://github.com/babatundeawo/wa-greetings"
     },
     {
-      "rank": 12,
+      "rank": 13,
       "tier": "products",
       "account": "personal",
       "title": "PromptOS",
@@ -191,7 +210,7 @@
       "repo": "https://github.com/babatundeawo/ai-prompt-library"
     },
     {
-      "rank": 13,
+      "rank": 14,
       "tier": "products",
       "account": "personal",
       "title": "Deep Calls",
@@ -204,7 +223,7 @@
       "repo": "https://github.com/babatundeawo/deep-calls"
     },
     {
-      "rank": 14,
+      "rank": 15,
       "tier": "products",
       "account": "personal",
       "title": "Family Roots",
@@ -218,21 +237,89 @@
       "repo": "https://github.com/babatundeawo/family-roots"
     },
     {
-      "rank": 15,
       "tier": "products",
-      "account": "kbi",
-      "title": "KBIS Records",
-      "summary": "Staff-only student records and fee accounts for KBIS Schools: student search, itemised fee accounts per term, fee structures and stock. Works offline and installs to the home screen.",
+      "account": "personal",
+      "title": "Pulse Social Media Dashboard",
+      "summary": "Brings followers, engagement and reach from several social accounts into one place, with charts, goals and exportable reports.",
+      "tags": [
+        "TypeScript",
+        "Firebase",
+        "PWA"
+      ],
+      "live": "https://babatundeawo.github.io/social-media-dashboard/",
+      "repo": "https://github.com/babatundeawo/social-media-dashboard",
+      "rank": 16
+    },
+    {
+      "tier": "products",
+      "account": "personal",
+      "title": "Afterglow Video Sharing",
+      "summary": "Installable video sharing app with accounts and uploads, and a preview mode that keeps everything on the device.",
+      "tags": [
+        "TypeScript",
+        "Firebase",
+        "Cloudinary"
+      ],
+      "live": "https://babatundeawo.github.io/video-streaming-platform/",
+      "repo": "https://github.com/babatundeawo/video-streaming-platform",
+      "rank": 17
+    },
+    {
+      "tier": "products",
+      "account": "personal",
+      "title": "Food Ordering",
+      "summary": "Restaurant ordering app: menu, cart, live order tracking and an admin dashboard for menu, orders and coupons.",
+      "tags": [
+        "TypeScript",
+        "Firebase"
+      ],
+      "live": "https://babatundeawo.github.io/food-ordering/",
+      "repo": "https://github.com/babatundeawo/food-ordering",
+      "rank": 18
+    },
+    {
+      "tier": "products",
+      "account": "personal",
+      "title": "Inkwell Blog",
+      "summary": "Blogging platform with accounts, a rich editor, categories, search, likes and comments.",
       "tags": [
         "JavaScript",
         "Firebase",
         "PWA"
       ],
-      "live": "https://kbischool.github.io/kbis-records-app/",
-      "repo": "https://github.com/kbischool/kbis-records-app"
+      "live": null,
+      "repo": "https://github.com/babatundeawo/blog-website",
+      "rank": 19
     },
     {
-      "rank": 16,
+      "tier": "products",
+      "account": "personal",
+      "title": "Event Management",
+      "summary": "Create events, register in one tap and carry your ticket as a QR code.",
+      "tags": [
+        "JavaScript",
+        "Firebase"
+      ],
+      "live": "https://babatundeawo.github.io/event-management/",
+      "repo": "https://github.com/babatundeawo/event-management",
+      "rank": 20
+    },
+    {
+      "tier": "products",
+      "account": "personal",
+      "title": "Real-time Chat",
+      "summary": "Full-stack chat with sign-in and saved message history over WebSockets.",
+      "tags": [
+        "React",
+        "Node.js",
+        "MongoDB"
+      ],
+      "live": null,
+      "repo": "https://github.com/babatundeawo/realtime-chat-app",
+      "rank": 21
+    },
+    {
+      "rank": 22,
       "tier": "guides",
       "account": "personal",
       "title": "Educator AI Toolkit",
@@ -246,7 +333,7 @@
       "repo": "https://github.com/babatundeawo/educator-ai-toolkit"
     },
     {
-      "rank": 17,
+      "rank": 23,
       "tier": "guides",
       "account": "personal",
       "title": "Akinyele Spelling Challenge",
@@ -259,7 +346,7 @@
       "repo": "https://github.com/babatundeawo/akinyele-spelling-challenge"
     },
     {
-      "rank": 18,
+      "rank": 24,
       "tier": "guides",
       "account": "personal",
       "title": "Timekeeper",
@@ -272,7 +359,7 @@
       "repo": "https://github.com/babatundeawo/timekeeper"
     },
     {
-      "rank": 19,
+      "rank": 25,
       "tier": "guides",
       "account": "personal",
       "title": "Personal AI Career Engine",
@@ -286,7 +373,7 @@
       "repo": "https://github.com/babatundeawo/career-engine-guide"
     },
     {
-      "rank": 20,
+      "rank": 26,
       "tier": "guides",
       "account": "personal",
       "title": "AI Studio to Android Guide",
@@ -300,7 +387,7 @@
       "repo": "https://github.com/babatundeawo/ai-studio-android-guide"
     },
     {
-      "rank": 21,
+      "rank": 27,
       "tier": "guides",
       "account": "kbi",
       "title": "Knowledge Base International Schools",
@@ -314,7 +401,7 @@
       "repo": "https://github.com/kbischool/kbischool.github.io"
     },
     {
-      "rank": 22,
+      "rank": 28,
       "tier": "guides",
       "account": "personal",
       "title": "Personal Projects",
@@ -328,7 +415,273 @@
       "repo": "https://github.com/babatundeawo/personal-projects"
     },
     {
-      "rank": 23,
+      "tier": "apps",
+      "account": "personal",
+      "title": "Expense Tracker",
+      "summary": "Income and expenses with monthly reports, charts, search and CSV export. Data stays in the browser.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "live": "https://babatundeawo.github.io/expense-tracker/",
+      "repo": "https://github.com/babatundeawo/expense-tracker",
+      "rank": 29
+    },
+    {
+      "tier": "apps",
+      "account": "personal",
+      "title": "Notes",
+      "summary": "Private offline notes with pinning, archive, trash and search.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "live": null,
+      "repo": "https://github.com/babatundeawo/notes-app",
+      "rank": 30
+    },
+    {
+      "tier": "apps",
+      "account": "personal",
+      "title": "Image Gallery",
+      "summary": "Private photo gallery stored only on your device.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "live": "https://babatundeawo.github.io/image-gallery/",
+      "repo": "https://github.com/babatundeawo/image-gallery",
+      "rank": 31
+    },
+    {
+      "tier": "apps",
+      "account": "personal",
+      "title": "Music Player",
+      "summary": "Installable player with shuffle, repeat and lock-screen controls.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "live": "https://babatundeawo.github.io/music-player/",
+      "repo": "https://github.com/babatundeawo/music-player",
+      "rank": 32
+    },
+    {
+      "tier": "apps",
+      "account": "personal",
+      "title": "Store Front",
+      "summary": "Product search, filters, wishlist and cart that work offline.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "live": null,
+      "repo": "https://github.com/babatundeawo/ecommerce-store",
+      "rank": 33
+    },
+    {
+      "tier": "apps",
+      "account": "personal",
+      "title": "Product Filter",
+      "summary": "Filter by category and price range, search and sort.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "live": "https://babatundeawo.github.io/product-filter/",
+      "repo": "https://github.com/babatundeawo/product-filter",
+      "rank": 34
+    },
+    {
+      "tier": "apps",
+      "account": "personal",
+      "title": "Movie Search",
+      "summary": "Posters, ratings, cast and plot for any movie or series.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "live": "https://babatundeawo.github.io/movie-search-app/",
+      "repo": "https://github.com/babatundeawo/movie-search-app",
+      "rank": 35
+    },
+    {
+      "tier": "apps",
+      "account": "personal",
+      "title": "Harmattan Weather",
+      "summary": "Current weather and 5-day forecast, with a page colour that follows the sky.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "live": "https://babatundeawo.github.io/weather/",
+      "repo": "https://github.com/babatundeawo/weather",
+      "rank": 36
+    },
+    {
+      "tier": "apps",
+      "account": "personal",
+      "title": "Weather App",
+      "summary": "City search with live conditions and a 5-day forecast.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "live": "https://babatundeawo.github.io/weather-app/",
+      "repo": "https://github.com/babatundeawo/weather-app",
+      "rank": 37
+    },
+    {
+      "tier": "apps",
+      "account": "personal",
+      "title": "Doable To-do",
+      "summary": "Calm, private task list that works offline.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "live": "https://babatundeawo.github.io/todo-app/",
+      "repo": "https://github.com/babatundeawo/todo-app",
+      "rank": 38
+    },
+    {
+      "tier": "apps",
+      "account": "personal",
+      "title": "Task Manager",
+      "summary": "Plain HTML, CSS and JavaScript to-do list with editing.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "live": null,
+      "repo": "https://github.com/babatundeawo/todo-list",
+      "rank": 39
+    },
+    {
+      "tier": "apps",
+      "account": "personal",
+      "title": "Number Guessing Game",
+      "summary": "Each guess squeezes the range until you find the number.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "live": "https://babatundeawo.github.io/number-guessing-game/",
+      "repo": "https://github.com/babatundeawo/number-guessing-game",
+      "rank": 40
+    },
+    {
+      "tier": "apps",
+      "account": "personal",
+      "title": "Memory Card Game",
+      "summary": "Flip and match pairs, and beat your best score.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "live": "https://babatundeawo.github.io/memory-card-game/",
+      "repo": "https://github.com/babatundeawo/memory-card-game",
+      "rank": 41
+    },
+    {
+      "tier": "apps",
+      "account": "personal",
+      "title": "Typing Speed Test",
+      "summary": "Live words per minute and accuracy over four time limits.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "live": "https://babatundeawo.github.io/typing-speed-test/",
+      "repo": "https://github.com/babatundeawo/typing-speed-test",
+      "rank": 42
+    },
+    {
+      "tier": "apps",
+      "account": "personal",
+      "title": "Quotes Generator",
+      "summary": "Well-sourced quotes with copy and share.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "live": null,
+      "repo": "https://github.com/babatundeawo/quotes-generator",
+      "rank": 43
+    },
+    {
+      "tier": "apps",
+      "account": "personal",
+      "title": "Digital Clock",
+      "summary": "Seven-segment clock for any time zone.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "live": "https://babatundeawo.github.io/digital-clock/",
+      "repo": "https://github.com/babatundeawo/digital-clock",
+      "rank": 44
+    },
+    {
+      "tier": "apps",
+      "account": "personal",
+      "title": "Calculator",
+      "summary": "Quick sums with a paper-tape history and keyboard support.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "live": "https://babatundeawo.github.io/simple-calculator/",
+      "repo": "https://github.com/babatundeawo/simple-calculator",
+      "rank": 45
+    },
+    {
+      "tier": "apps",
+      "account": "personal",
+      "title": "Age Calculator",
+      "summary": "Exact age in years, months and days, computed on your device.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "live": "https://babatundeawo.github.io/age-calculator/",
+      "repo": "https://github.com/babatundeawo/age-calculator",
+      "rank": 46
+    },
+    {
+      "tier": "apps",
+      "account": "personal",
+      "title": "Form Validator",
+      "summary": "Plain-language validation with a password strength meter.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "live": "https://babatundeawo.github.io/form-validator/",
+      "repo": "https://github.com/babatundeawo/form-validator",
+      "rank": 47
+    },
+    {
+      "rank": 48,
       "tier": "exercises",
       "account": "personal",
       "title": "QuizMaster (David's copy)",
@@ -342,7 +695,7 @@
       "repo": "https://github.com/babatundeawo/quizmaster-David"
     },
     {
-      "rank": 24,
+      "rank": 49,
       "tier": "exercises",
       "account": "personal",
       "title": "QuizMaster (Ire's copy)",
