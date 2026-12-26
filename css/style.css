@@ -20,15 +20,15 @@
    ========================================================================== */
 :root {
   /* Colour — light */
-  --bg: #f7f5f0;
-  --bg-sunken: #eeeae0;
+  --bg: #ffffff;
+  --bg-sunken: #f4f7f7;
   --surface: #ffffff;
-  --surface-2: #f7f5f0;
+  --surface-2: #f7fafa;
   --ink: #0c2326;
   --text: #232f30;
   --muted: #55666a;
-  --line: #e5e1d7;
-  --line-strong: #cfc9bb;
+  --line: #e3eaea;
+  --line-strong: #c8d4d4;
 
   --primary: #0f6b62;          /* links, focus, small accents */
   --primary-fill: #0f6b62;     /* button backgrounds */
@@ -328,7 +328,7 @@ em { font-style: normal; }
   position: relative;
   padding-block: clamp(4.5rem, 10vw, 8rem);
 }
-.section--sunken { background: var(--bg-sunken); }
+.section--sunken { background: color-mix(in srgb, var(--bg-sunken) 72%, transparent); }
 
 .section__head { max-width: 46rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
 .section__head h2 { font-size: var(--step-4); }
@@ -416,16 +416,14 @@ em { font-style: normal; }
   letter-spacing: -0.015em;
   color: var(--ink);
 }
-.logo__mark { width: 30px; height: 30px; flex: none; }
-.logo__mark .sun { fill: var(--accent); }
-.logo__mark .line { stroke: var(--ink); fill: none; stroke-width: 2.5; stroke-linecap: round; }
+.logo__mark { width: 40px; height: 40px; flex: none; border-radius: 50%; object-fit: cover; border: 2px solid var(--surface); box-shadow: 0 0 0 1.5px var(--accent); }
 .logo__short { display: none; }
 
 /* On narrow phones the name, theme button and menu button must all fit, so the
    logo tightens first (and shows "B. Awoyemi" on the very smallest screens). */
 @media (max-width: 25rem) {
   .logo { gap: 0.5rem; font-size: 1rem; }
-  .logo__mark { width: 26px; height: 26px; }
+  .logo__mark { width: 34px; height: 34px; }
   .nav { gap: var(--space-3); }
 }
 @media (max-width: 21.25rem) {
@@ -1630,3 +1628,51 @@ textarea { resize: vertical; }
 .roles--brief .role__card { padding: var(--space-4) var(--space-5); }
 .roles--brief .role h3 { font-size: var(--step-1); }
 .roles--brief .role__place { display: none; }
+
+
+/* ==========================================================================
+   14. Motion: floating shapes, pop-in reveals and sideways scrolling
+   ========================================================================== */
+.floaters { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.floaters span { position: absolute; display: block; border-radius: 50%; filter: blur(36px); opacity: 0.2; background: var(--primary); animation: float 22s ease-in-out infinite alternate; }
+.floaters span:nth-child(1) { width: 15rem; height: 15rem; top: 8%; left: -5rem; }
+.floaters span:nth-child(2) { width: 11rem; height: 11rem; top: 28%; right: -3rem; background: var(--accent); opacity: 0.28; animation-duration: 18s; animation-delay: -6s; }
+.floaters span:nth-child(3) { width: 7rem; height: 7rem; top: 55%; left: 18%; background: var(--accent); filter: blur(20px); animation-duration: 15s; animation-delay: -3s; }
+.floaters span:nth-child(4) { width: 18rem; height: 18rem; bottom: -6rem; right: 8%; opacity: 0.14; animation-duration: 28s; animation-delay: -12s; }
+.floaters span:nth-child(5) { width: 6rem; height: 6rem; top: 72%; right: 22%; border: 1.25rem solid var(--primary); background: none; filter: blur(9px); opacity: 0.16; animation-duration: 20s; }
+@keyframes float { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(2.5rem, -3.5rem) scale(1.12); } 100% { transform: translate(-1.5rem, 2.5rem) scale(0.94); } }
+
+.js .reveal.is-in { animation: pop 720ms cubic-bezier(0.34, 1.45, 0.64, 1) both; animation-delay: calc(var(--i, 0) * 80ms); }
+@keyframes pop { from { opacity: 0; translate: 0 36px; scale: 0.92; } to { opacity: 1; translate: 0 0; scale: 1; } }
+.js .section__head.reveal.is-in { animation-name: slide-in; }
+@keyframes slide-in { from { opacity: 0; translate: -36px 0; } to { opacity: 1; translate: 0 0; } }
+
+.swipe-hint { display: none; }
+
+@media (max-width: 40rem) {
+  .showcases, .casegrid, .resources, .areas, .edu-list, .cols, .creds {
+    display: flex; flex-wrap: nowrap; align-items: stretch; gap: var(--space-4); position: relative;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    padding-block: var(--space-3) var(--space-4); scrollbar-width: none; min-width: 0; max-width: 100%;
+  }
+  .showcases::-webkit-scrollbar, .casegrid::-webkit-scrollbar, .resources::-webkit-scrollbar, .areas::-webkit-scrollbar,
+  .edu-list::-webkit-scrollbar, .cols::-webkit-scrollbar, .creds::-webkit-scrollbar { display: none; }
+  .showcases > *, .casegrid > *, .resources > *, .areas > *, .edu-list > *, .cols > *, .creds > * {
+    flex: 0 0 85%; min-width: 0; scroll-snap-align: start; align-content: start; position: relative;
+    padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-md);
+    background: var(--surface); box-shadow: var(--shadow-1);
+  }
+  .showcases > .showcase { border-top: 1px solid var(--line); padding-block: var(--space-4); }
+  .swipe-hint { display: flex; align-items: center; gap: var(--space-3); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .swipe-hint.is-off { display: none; }
+  .swipe-hint i { flex: 0 0 6rem; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .swipe-hint b { display: block; height: 100%; background: var(--primary); transform-origin: left; transform: scaleX(var(--p, 0.2)); }
+}
+
+@media (max-width: 40rem) and (prefers-reduced-motion: no-preference) {
+  .js .strip { overflow: hidden; }
+  .js .strip__list { flex-wrap: nowrap; justify-content: flex-start; white-space: nowrap; overflow: hidden; position: relative; }
+}
+
+@media (prefers-reduced-motion: reduce) { .floaters span { animation: none; } .js .reveal.is-in { animation: none; opacity: 1; } }
+@media print { .floaters, .swipe-hint { display: none !important; } }

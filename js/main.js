@@ -34,7 +34,7 @@
   var THEME_KEY = "ba-theme";
   var themeToggle = $("[data-theme-toggle]");
   var systemDark = window.matchMedia("(prefers-color-scheme: dark)");
-  var THEME_COLORS = { light: "#f7f5f0", dark: "#07110f" };
+  var THEME_COLORS = { light: "#ffffff", dark: "#07110f" };
 
   function currentTheme() {
     return root.getAttribute("data-theme") || (systemDark.matches ? "dark" : "light");
@@ -164,6 +164,49 @@
   /* ======================================================================
      5. Scroll reveal (with a small stagger inside [data-stagger] groups)
      ====================================================================== */
+  /* Card groups that swipe sideways on phones, and the items that pop in. */
+  var SWIPE = ".showcases, .casegrid, .resources, .areas, .edu-list, .cols, .creds";
+  $$(SWIPE + ", .chips").forEach(function (group) {
+    Array.prototype.forEach.call(group.children, function (item, index) {
+      item.classList.add("reveal");
+      item.style.setProperty("--i", index % 6);
+    });
+  });
+  $$(SWIPE).forEach(function (list) {
+    if (list.children.length < 2) return;
+    var hint = document.createElement("div");
+    hint.className = "swipe-hint";
+    hint.setAttribute("aria-hidden", "true");
+    hint.innerHTML = "<span>Swipe</span><i><b></b></i>";
+    list.parentNode.insertBefore(hint, list.nextSibling);
+    var bar = hint.querySelector("b");
+    function update() {
+      var max = list.scrollWidth - list.clientWidth;
+      hint.classList.toggle("is-off", max < 8);
+      bar.style.setProperty("--p", max > 0 ? (0.2 + 0.8 * list.scrollLeft / max).toFixed(3) : 1);
+    }
+    list.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  });
+
+  /* The highlight strip glides sideways as the page scrolls (phones only, via CSS). */
+  var strip = document.querySelector(".strip__list");
+  if (strip && !reduceMotion) {
+    var glide = function () {
+      var box = strip.getBoundingClientRect();
+      var travel = strip.scrollWidth - strip.clientWidth;
+      var done = (window.innerHeight - box.top) / (window.innerHeight + box.height);
+      done = Math.max(0, Math.min(1, (done - 0.15) / 0.7));
+      Array.prototype.forEach.call(strip.children, function (item) {
+        item.style.transform = travel > 0 ? "translateX(" + (-travel * done).toFixed(1) + "px)" : "";
+      });
+    };
+    window.addEventListener("scroll", glide, { passive: true });
+    window.addEventListener("resize", glide);
+    glide();
+  }
+
   $$("[data-stagger]").forEach(function (group) {
     $$(".reveal", group).forEach(function (item, index) { item.style.setProperty("--i", Math.min(index, 6)); });
   });

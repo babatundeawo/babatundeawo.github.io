@@ -103,8 +103,8 @@ def social():
     return f'<div class="social">{links}<a href="mailto:{EMAIL}" aria-label="Email">{icon("i-mail")}</a></div>'
 
 
-LOGO_MARK = ('<svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">'
-             '<path class="sun" d="M8 21a8 8 0 0 1 16 0z"/><path class="line" d="M3 21h26M9 26.5h14"/></svg>')
+def logo_mark(pre):
+    return f'<img class="logo__mark" src="{pre}assets/icons/avatar.webp" width="40" height="40" alt="">'
 
 
 def header(name, pre):
@@ -117,7 +117,7 @@ def header(name, pre):
     return f'''  <header class="site-header">
     <div class="container nav">
       <a class="logo" href="{pre}index.html" aria-label="Babatunde Awoyemi, home">
-        {LOGO_MARK}
+        {logo_mark(pre)}
         <span class="logo__full">Babatunde Awoyemi</span><span class="logo__short" aria-hidden="true">B. Awoyemi</span>
       </a>
       <nav aria-label="Primary">
@@ -141,7 +141,7 @@ def footer(pre):
     <div class="container">
       <div class="footer__grid">
         <div class="footer__about">
-          <a class="logo" href="{pre}index.html" aria-label="Babatunde Awoyemi, home">{LOGO_MARK}<span>Babatunde Awoyemi</span></a>
+          <a class="logo" href="{pre}index.html" aria-label="Babatunde Awoyemi, home">{logo_mark(pre)}<span>Babatunde Awoyemi</span></a>
           <p>Atmospheric physicist, STEM educator and technology consultant in Ibadan, Nigeria.</p>
           <p><a class="footer__mail" href="mailto:{EMAIL}">{EMAIL}</a></p>
         </div>
@@ -215,7 +215,7 @@ def page(name, title, desc, main, crumb=None, root=False, noindex=False, main_cl
   <meta http-equiv="Content-Security-Policy" content="{csp}">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5f0">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07110f">
   <meta name="author" content="{NAME}">
 {seo}  <link rel="icon" href="{pre}favicon.ico" sizes="48x48">
@@ -237,6 +237,7 @@ def page(name, title, desc, main, crumb=None, root=False, noindex=False, main_cl
   {sprite}
   <a class="skip-link" href="#main">Skip to main content</a>
   <div class="progress" aria-hidden="true"></div>
+  <div class="floaters" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 
 {header(name, pre)}
 

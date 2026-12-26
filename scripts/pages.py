@@ -265,7 +265,7 @@ def home():
           <p class="band__figure"><strong>19.7%</strong><span>annual RMSD against ground measurements, compared with 31.5% for NASA SSE (lower is better)</span></p>
         </div>''', cls="band-section")
     projects = section(head("Selected projects", "Built to be used.") + "\n        " +
-                       "".join(showcase(c) for c in CASES) +
+                       '<div class="showcases">' + "".join(showcase(c) for c in CASES) + '</div>' +
                        f'\n        <p class="section__more">{go("projects.html", "See all 46 projects")}</p>', sunken=False)
     edu = section(f'''<div class="split">
           {head("Education", "The foundation behind my work.")}

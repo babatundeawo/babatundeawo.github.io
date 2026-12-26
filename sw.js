@@ -37,6 +37,7 @@ const PRECACHE_URLS = [
   "assets/fonts/inter-latin-medium.woff2",
   "assets/fonts/inter-latin-semibold.woff2",
   "assets/icons/favicon.svg",
+  "assets/icons/avatar.webp",
   "assets/icons/icon-192.png",
 ]; // @precache
 
