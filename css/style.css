@@ -1419,3 +1419,14 @@ em { font-style: normal; }
 .now dt { font-weight: 600; color: var(--accent-ink); }
 .now dd { margin: 0; }
 @media (min-width: 46rem) { .featured--two { grid-template-columns: repeat(2, 1fr); } }
+
+/* Case studies */
+.cases { display: grid; gap: var(--space-3); }
+.case { background: var(--surface); border: var(--border); border-radius: var(--radius-md); padding: 0 var(--space-5); }
+.case summary { cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2); padding-block: var(--space-4); }
+.case summary span { font-family: var(--font-display); font-size: 1.2rem; color: var(--ink); }
+.case summary small { color: var(--muted); }
+.case dl { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); padding-block: var(--space-3) var(--space-4); border-top: var(--border); }
+.case dt { font-weight: 600; color: var(--accent-ink); }
+.case dd { margin: 0; }
+.case .featured__links { padding: 0 0 var(--space-5); }
