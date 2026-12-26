@@ -39,7 +39,7 @@ AREAS = [
 CURRENT = [
     ('Feb 2026 — Present', 'Volunteer', 'Programs Associate', 'STEM for Development', 'https://stemfordevelopment.org/', 'Strategic Programs Unit', ['Support strategic programme work with a distributed, international team.']),
     ('2026 — Present', 'Volunteer', 'Youth Teacher', 'RCCG Kingdom Diplomats', 'https://rccgkingdomdiplomats.github.io/', 'Ibadan', ["Teach the Workers-in-Training, Believers' and Baptismal classes.", 'Volunteer STEM educator since March 2024, teaching Python, Scratch and web skills.']),
-    ('Jan 2025 — Present', 'Employment', 'STEM Teacher', 'Teaching Service Commission (TESCOM), Oyo State', 'https://oyostate.gov.ng/category/oyo-state-post-primary-schools-teaching-service-commission-tescom/', 'Anglican Grammar School, Akinyele, Ibadan', ['Teach Physics, Mathematics, Basic Science and ICT.', 'Use experiments, visual demonstrations and problem-based learning.', 'Run extracurricular coding and robotics; students have earned awards in regional STEM competitions.']),
+    ('Jan 2025 — Present', 'Employment', 'STEM Teacher', 'Oyo State Post-Primary Schools Teaching Service Commission (TESCOM)', 'https://oyostate.gov.ng/category/oyo-state-post-primary-schools-teaching-service-commission-tescom/', 'Oyo State', ['Teach Physics, Mathematics, Basic Science and ICT.', 'Use experiments, visual demonstrations and problem-based learning.', 'Run extracurricular coding and robotics; students have earned awards in regional STEM competitions.']),
     ('Jan 2022 — Present', 'Consultancy', 'Lead Consultant', 'Techbase Consultant Services', 'https://techbasengr.com.ng/', 'Ibadan', ['Lead STEM, coding, robotics and technology consultancy for schools and individuals.', 'Design curricula in Python, Scratch, web development, robotics and physical computing.', 'Build school websites, records systems and learning platforms.']),
     ('Jan 2022 — Present', 'Consultancy', 'Lead Consultant and STEM Educator', 'Knowledge Base International Schools', 'https://kbischools.com.ng/', 'Ibadan', ['Lead an integrated Mathematics, Physics and ICT curriculum.', 'Guide school leadership and teachers on technology-enabled learning, school development and student welfare.', 'Contributed to a 15% increase in enrolment in the first year.']),
 ]
@@ -294,7 +294,7 @@ def about():
           <div class="prose reveal">
             <h2>From solar radiation to school portals</h2>
             <p>My starting point is physics. At the University of Ibadan I studied the structure and variability of the Sun for my first degree, then moved to the atmosphere for my master's: estimating the direct sunlight that reaches the ground through clouds, using data from NASA's MODIS satellites.</p>
-            <p>Teaching runs through the same years. I taught during national service in Akwa Ibom, then with the NTeach programme, led training programmes in Lagos, and now teach STEM subjects with the Oyo State Teaching Service Commission.</p>
+            <p>Teaching runs through the same years. I taught during national service in Akwa Ibom, then with the NTeach programme, led training programmes in Lagos, and now teach STEM subjects with the Oyo State Post-Primary Schools Teaching Service Commission (TESCOM).</p>
             <p>Working inside schools shows where time is lost: registers, score sheets, fees, lesson notes. I learned to build the websites and apps that deal with those problems, and founded that work within Techbase Consultant Services.</p>
             <h2>What I care about</h2>
             <ul class="ticks">

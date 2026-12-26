@@ -32,8 +32,6 @@ rewrite.
   channels.
 - **Addresses** — dropped down to state level everywhere, keeping the
   real institution/employer names as you asked:
-  - Anglican Grammar School: was "Agbirigidi, Akinyele, Ibadan" → now
-    "Oyo State"
   - Knowledge Base International Schools: was "Apapa, Moniya, Ibadan" →
     now "Oyo State"
   - Your primary school: was "Akobo, Ibadan" → now "Oyo State"
