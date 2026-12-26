@@ -454,6 +454,3 @@
     button.addEventListener("click", function () { window.location.reload(); });
   });
 })();
-
-/* Print button on the CV page */
-document.querySelectorAll("[data-print]").forEach(function (b) { b.addEventListener("click", function () { window.print(); }); });
