@@ -34,7 +34,7 @@
   var THEME_KEY = "ba-theme";
   var themeToggle = $("[data-theme-toggle]");
   var systemDark = window.matchMedia("(prefers-color-scheme: dark)");
-  var THEME_COLORS = { light: "#fbfaf7", dark: "#090e1a" };
+  var THEME_COLORS = { light: "#f7f5ef", dark: "#0b1220" };
 
   function currentTheme() {
     return root.getAttribute("data-theme") || (systemDark.matches ? "dark" : "light");
@@ -68,7 +68,7 @@
      ====================================================================== */
   var header = $(".site-header");
   var menuToggle = $("[data-menu-toggle]");
-  var menuQuery = window.matchMedia("(max-width: 62rem)");
+  var menuQuery = window.matchMedia("(max-width: 74rem)");
 
   function setMenu(open, returnFocus) {
     if (!header || !menuToggle) return;
@@ -261,11 +261,15 @@
 
     groups.forEach(function (group) {
       $$(".cards > li", group).forEach(function (li) {
-        items.push({ el: li, group: group, account: li.getAttribute("data-account"), text: li.textContent.toLowerCase().replace(/\s+/g, " ") });
+        items.push({ el: li, group: group, account: li.getAttribute("data-account"), tags: (li.getAttribute("data-tags") || "").split("|"), rank: Number(li.getAttribute("data-rank")), name: li.getAttribute("data-name") || "", featured: li.hasAttribute("data-featured"), text: li.textContent.toLowerCase().replace(/\s+/g, " ") });
       });
     });
 
     var state = { filter: "all", query: "" };
+    var category = $("[data-category]", projects);
+    var tech = $("[data-tech]", projects);
+    var sort = $("[data-sort]", projects);
+    var featuredOnly = $("[data-featured-only]", projects);
 
     var render = function () {
       var terms = state.query.toLowerCase().split(/\s+/).filter(Boolean);
@@ -276,6 +280,9 @@
         var inGroup = state.filter === "all" || item.account === state.filter;
         var matches = terms.every(function (term) { return item.text.indexOf(term) !== -1; });
         var visible = inGroup && matches;
+        if (category && category.value) visible = visible && item.group.id === category.value;
+        if (tech && tech.value) visible = visible && item.tags.indexOf(tech.value) !== -1;
+        if (featuredOnly && featuredOnly.checked) visible = visible && item.featured;
         item.el.hidden = !visible;
         if (visible) {
           shown += 1;
@@ -311,14 +318,28 @@
       searchInput.addEventListener("input", function () { state.query = searchInput.value.trim(); render(); });
     }
 
-    var emptyReset = $("[data-reset]", projects);
-    if (emptyReset) {
-      emptyReset.addEventListener("click", function () {
+    [category, tech, featuredOnly].forEach(function (control) {
+      if (control) control.addEventListener("change", render);
+    });
+
+    if (sort) {
+      sort.addEventListener("change", function () {
+        items.slice().sort(function (a, b) {
+          return sort.value === "name" ? a.name.localeCompare(b.name) : a.rank - b.rank;
+        }).forEach(function (item) { item.el.parentNode.appendChild(item.el); });
+      });
+    }
+
+    $$("[data-reset]", projects).forEach(function (button) {
+      button.addEventListener("click", function () {
         if (searchInput) searchInput.value = "";
+        if (category) category.value = "";
+        if (tech) tech.value = "";
+        if (featuredOnly) featuredOnly.checked = false;
         state.query = "";
         setFilter("all", true);
       });
-    }
+    });
 
     /* Deep links such as projects.html#techbase open with that group selected. */
     var fromHash = window.location.hash.replace("#", "");
@@ -446,6 +467,43 @@
         } else {
           copyLink();
         }
+      });
+    });
+  }
+
+  /* ======================================================================
+     11. Certificate viewer. Without JavaScript, or without <dialog>, the
+     link simply opens the image.
+     ====================================================================== */
+  var certLinks = $$("[data-lightbox]");
+  if (certLinks.length && typeof window.HTMLDialogElement === "function") {
+    var box = document.createElement("dialog");
+    box.className = "lightbox";
+    box.setAttribute("aria-labelledby", "lightbox-title");
+    var bar = document.createElement("div");
+    bar.className = "lightbox__bar";
+    var boxTitle = document.createElement("strong");
+    boxTitle.id = "lightbox-title";
+    var close = document.createElement("button");
+    close.type = "button";
+    close.className = "btn btn--ghost btn--small";
+    close.textContent = "Close";
+    var picture = document.createElement("img");
+    bar.appendChild(boxTitle);
+    bar.appendChild(close);
+    box.appendChild(bar);
+    box.appendChild(picture);
+    document.body.appendChild(box);
+    close.addEventListener("click", function () { box.close(); });
+    box.addEventListener("click", function (event) { if (event.target === box) box.close(); });
+    certLinks.forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        boxTitle.textContent = link.getAttribute("data-lightbox");
+        picture.alt = "Certificate: " + link.getAttribute("data-lightbox");
+        picture.src = link.href;
+        box.showModal();
       });
     });
   }

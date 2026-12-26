@@ -1,0 +1,122 @@
+[
+ {
+  "group": "Teaching and pedagogy",
+  "items": [
+   {
+    "title": "Digital Pedagogy &amp; AI Programme (13 modules)",
+    "by": "Federal Ministry of Education, UNESCO and the European Union \u00b7 November 2026",
+    "file": "assets/certificates/digital-pedagogy-ai.webp"
+   },
+   {
+    "title": "Collaborative Teaching Techniques (6 modules)",
+    "by": "UNESCO and the European Union \u00b7 November 2026",
+    "file": "assets/certificates/collaborative-teaching.webp"
+   }
+  ]
+ },
+ {
+  "group": "AI, data and agriculture",
+  "items": [
+   {
+    "title": "Data Analysis and Visualisation",
+    "by": "AI NOW BootCamp, Incubator \u00b7 July 2026",
+    "file": "assets/certificates/data-analysis-visualisation.webp"
+   },
+   {
+    "title": "Digital Agriculture and Digital Food Systems",
+    "by": "RAISSAT, Akure \u00b7 November 2026",
+    "file": "assets/certificates/digital-food-systems-raissat.webp"
+   }
+  ]
+ },
+ {
+  "group": "Web and coding",
+  "items": [
+   {
+    "title": "Build a Full Website using WordPress",
+    "by": "Coursera Project Network \u00b7 February 2021",
+    "file": "assets/certificates/wordpress.webp"
+   },
+   {
+    "title": "Introduction to HTML5",
+    "by": "University of Michigan, Coursera \u00b7 February 2021",
+    "file": "assets/certificates/html5-michigan.webp"
+   },
+   {
+    "title": "Coding Foundations",
+    "by": "SoloLearn \u00b7 June 2024",
+    "file": "assets/certificates/coding-foundations.webp"
+   },
+   {
+    "title": "Tech for Everyone",
+    "by": "SoloLearn \u00b7 June 2024",
+    "file": "assets/certificates/tech-for-everyone.webp"
+   },
+   {
+    "title": "HTML Fundamentals",
+    "by": "SoloLearn \u00b7 June 2020",
+    "file": "assets/certificates/html-fundamentals.webp"
+   },
+   {
+    "title": "CSS Fundamentals",
+    "by": "SoloLearn \u00b7 June 2020",
+    "file": "assets/certificates/css-fundamentals.webp"
+   },
+   {
+    "title": "DT Mini Challenge: Space Invaders (Blockly), Certificate of Mastery",
+    "by": "Australian Computing Academy",
+    "file": "assets/certificates/space-invaders.webp"
+   },
+   {
+    "title": "The Hour of Code",
+    "by": "Code.org",
+    "file": "assets/certificates/hour-of-code.webp"
+   }
+  ]
+ },
+ {
+  "group": "Design",
+  "items": [
+   {
+    "title": "Level-Up 2.0: Design Thinking from a Business Perspective",
+    "by": "Unilever \u00b7 January 2025",
+    "file": "assets/certificates/unilever-design-thinking.webp"
+   },
+   {
+    "title": "Design Thinking: COVID-19 challenge",
+    "by": "Cartedo \u00b7 June 2020",
+    "file": "assets/certificates/cartedo-design-thinking.webp"
+   },
+   {
+    "title": "What is Graphic Design?",
+    "by": "LinkedIn Learning \u00b7 August 2021",
+    "file": "assets/certificates/graphic-design.webp"
+   }
+  ]
+ },
+ {
+  "group": "Leadership, service and recognition",
+  "items": [
+   {
+    "title": "YALI RLC West Africa Leadership Certification",
+    "by": "2024/2025",
+    "file": null
+   },
+   {
+    "title": "STEM for Development: selected as Programs Associate",
+    "by": "February 2026",
+    "file": "assets/certificates/sfd-programs-associate.webp"
+   },
+   {
+    "title": "Youth Day of Service Volunteer Certificate",
+    "by": "LEAP Africa \u00b7 August 2021",
+    "file": "assets/certificates/leap-africa.webp"
+   },
+   {
+    "title": "Certificate of Appreciation, Rise Conference 1.0",
+    "by": "Healing Lives Initiative \u00b7 July 2024",
+    "file": "assets/certificates/healing-lives.webp"
+   }
+  ]
+ }
+]

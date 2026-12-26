@@ -25,7 +25,8 @@ if (site.protocol !== "https:") fail(`SITE_URL must start with https:// (got "${
 const SITE_URL = site.origin + (site.pathname === "/" ? "" : site.pathname.replace(/\/+$/, ""));
 const BASE_PATH = site.pathname === "/" ? "" : site.pathname.replace(/\/+$/, "");
 
-const FILES = ["index.html", "projects.html", "404.html", "offline.html", "favicon.ico", "manifest.webmanifest", "robots.txt", "sitemap.xml", "sw.js"];
+const PAGES = ["index.html", "about.html", "expertise.html", "experience.html", "research.html", "projects.html", "project-techbase.html", "project-kbi.html", "project-termbook.html", "project-raissat.html", "project-kingdom-diplomats.html", "project-global-warming.html", "resources.html", "credentials.html", "contact.html", "resume.html", "thanks.html", "404.html", "offline.html"];
+const FILES = [...PAGES, "favicon.ico", "manifest.webmanifest", "robots.txt", "sitemap.xml", "sw.js"];
 const DIRS = ["css", "js", "assets"];
 const ROOT_ABSOLUTE_PAGES = ["404.html", "offline.html"]; // these load from any folder depth, so their links start with "/"
 
@@ -73,9 +74,7 @@ if (BASE_PATH) {
 
 // 4. Stamp the service worker: list of saved files plus a build id that changes with any content change.
 const precache = [
-  "index.html",
-  "projects.html",
-  "offline.html",
+  ...PAGES.filter((p) => p !== "404.html" && p !== "thanks.html"),
   "css/style.css",
   "js/main.js",
   "js/pwa.js",

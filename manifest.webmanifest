@@ -8,8 +8,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#fbfaf7",
-  "theme_color": "#fbfaf7",
+  "background_color": "#f7f5ef",
+  "theme_color": "#f7f5ef",
   "categories": [
     "education",
     "science"
@@ -51,8 +51,8 @@
     {
       "name": "Research",
       "short_name": "Research",
-      "description": "Published research",
-      "url": "index.html#research",
+      "description": "Atmospheric physics research",
+      "url": "research.html",
       "icons": [
         {
           "src": "assets/icons/icon-192.png",
@@ -65,7 +65,7 @@
       "name": "Contact",
       "short_name": "Contact",
       "description": "Get in touch",
-      "url": "index.html#contact",
+      "url": "contact.html",
       "icons": [
         {
           "src": "assets/icons/icon-192.png",
@@ -81,7 +81,7 @@
       "sizes": "1280x720",
       "type": "image/webp",
       "form_factor": "wide",
-      "label": "Home page: research, experience and credentials"
+      "label": "Home page"
     },
     {
       "src": "assets/screenshots/projects-wide.webp",

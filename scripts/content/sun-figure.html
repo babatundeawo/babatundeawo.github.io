@@ -1,0 +1,26 @@
+<figure class="card figure reveal" data-sun-figure>
+            <svg viewBox="0 0 480 320" role="img" aria-labelledby="fig-title">
+          <title id="fig-title">Illustration of solar irradiance rising to a midday peak and falling again across a clear day</title>
+          <defs>
+            <linearGradient id="sky-grad" x1="0" y1="0" x2="0" y2="1"><stop class="sg-a" offset="0"/><stop class="sg-b" offset="1"/></linearGradient>
+            <clipPath id="sun-clip"><rect class="fig-clip" x="0" y="0" width="480" height="320"/></clipPath>
+          </defs>
+          <rect class="fig-sky" width="480" height="320" rx="14"/>
+          <g class="fig-grid"><path d="M30 80h420M30 140h420M30 200h420M120 40v210M240 40v210M360 40v210"/></g>
+          <path class="fig-axis" d="M30 250h420"/>
+          <path class="fig-area" clip-path="url(#sun-clip)" d="M30 250C110 250 150 60 240 60S370 250 450 250Z"/>
+          <path class="fig-curve" d="M30 250C110 250 150 60 240 60S370 250 450 250"/>
+          <circle class="fig-halo" cx="240" cy="60" r="14"/>
+          <circle class="fig-sun" cx="240" cy="60" r="8"/>
+          <text class="fig-text" x="30" y="274">SUNRISE</text>
+          <text class="fig-text" x="240" y="274" text-anchor="middle">NOON</text>
+          <text class="fig-text" x="450" y="274" text-anchor="end">SUNSET</text>
+          <text class="fig-text" x="36" y="34">IRRADIANCE</text>
+        </svg>
+            <div class="sunpath" data-sunpath hidden>
+              <label class="sunpath__label" for="sun-time">Move the sun across the day</label>
+              <input class="sunpath__range" id="sun-time" type="range" min="0" max="100" step="1" value="50" data-sun-range aria-describedby="sun-readout">
+              <p class="sunpath__out" id="sun-readout" data-sun-out></p>
+            </div>
+            <figcaption>An illustration of how solar irradiance rises and falls across a clear day. The shape is idealised and the percentages are read from the drawing, not from measurements.</figcaption>
+          </figure>
