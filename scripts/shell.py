@@ -135,8 +135,13 @@ def header(name, pre):
 
 
 def footer(pre):
-    nav = "".join(f'<a href="{pre}{h}">{t}</a>' for h, t in
-                  NAV[1:] + [("credentials.html", "Credentials"), ("resume.html", "Resume"), ("contact.html", "Contact")])
+    def group(title, items):
+        links = "".join(f'<li><a href="{pre}{h}">{t}</a></li>' for h, t in items)
+        return f'<div><p class="footer__title">{title}</p><ul>{links}</ul></div>'
+    pages = NAV[1:] + [("credentials.html", "Credentials"), ("resume.html", "Resume"), ("contact.html", "Contact")]
+    about = [p for p in pages if p[0] in ("about.html", "expertise.html", "experience.html", "research.html", "credentials.html")]
+    work = [p for p in pages if p not in about]
+    nav = group("Profile", about) + group("Work", work)
     return f'''  <footer class="site-footer">
     <div class="container">
       <div class="footer__grid">
@@ -146,7 +151,10 @@ def footer(pre):
           <p><a class="footer__mail" href="mailto:{EMAIL}">{EMAIL}</a></p>
         </div>
         <nav class="footer__nav" aria-label="Footer">{nav}</nav>
-        {social()}
+        <div class="footer__connect">
+          <p class="footer__title">Connect</p>
+          {social()}
+        </div>
       </div>
       <div class="footer__bottom">
         <p>&copy; <span data-year>2026</span> {NAME}</p>

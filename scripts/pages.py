@@ -480,8 +480,8 @@ def projects():
         <div class="filters" role="group" aria-label="Filter projects by account">{buttons}</div>
         <label class="search"><span class="sr-only">Search projects</span>{icon("i-search")}<input type="search" data-search placeholder="Search projects" autocomplete="off" spellcheck="false"></label>
         <div class="refine">
-          <label>Category <select data-category>{opt("", "All categories")}{"".join(opt(t["id"], t["title"]) for t in data["tiers"])}</select></label>
-          <label>Technology <select data-tech>{opt("", "All technologies")}{"".join(opt(t, t) for t in tags)}</select></label>
+          <label>Category <select data-category>{opt("", "All")}{"".join(opt(t["id"], t["title"]) for t in data["tiers"])}</select></label>
+          <label>Technology <select data-tech>{opt("", "All")}{"".join(opt(t, t) for t in tags)}</select></label>
           <label>Sort <select data-sort>{opt("rank", "Most important first")}{opt("name", "Name, A to Z")}</select></label>
           <label class="check"><input type="checkbox" data-featured-only> Featured only</label>
           <button class="link-pill" type="button" data-reset>Clear filters</button>
