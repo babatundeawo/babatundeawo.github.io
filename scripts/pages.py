@@ -186,7 +186,7 @@ def role_item(r, full=True):
 
 def figures():
     data = [("5,000+", "pupils taught", "experience.html"), ("200+", "teachers trained", "experience.html"),
-            ("9", "partner schools and organisations with Techbase", "project-techbase.html"),
+            ("11", "partner schools and organisations with Techbase", "project-techbase.html"),
             ("46", "public projects", "projects.html"), ("472", "free lessons and projects in Techbase Academy", "project-techbase.html"),
             ("7", "flagship platforms", "projects.html#flagship")]
     return '<dl class="figures">' + "".join(
