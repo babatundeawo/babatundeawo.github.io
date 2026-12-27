@@ -38,6 +38,7 @@ AREAS = [
 # Newest start date first.
 CURRENT = [
     ('Feb 2026 — Present', 'Volunteer', 'Programs Associate', 'STEM for Development', 'https://stemfordevelopment.org/', 'Strategic Programs Unit', ['Support strategic programme work with a distributed, international team.']),
+    ('2026', 'Training', 'Trainer, Digital Pedagogy Training', 'Expand, Integrate and Strengthen Systems (EISS) Project', None, 'Teacher capacity building', ['Trained about 70 participants in digital pedagogy.']),
     ('2026 — Present', 'Volunteer', 'Youth Teacher', 'RCCG Kingdom Diplomats', 'https://rccgkingdomdiplomats.github.io/', 'Ibadan', ["Teach the Workers-in-Training, Believers' and Baptismal classes.", 'Volunteer STEM educator since March 2024, teaching Python, Scratch and web skills.']),
     ('Jan 2025 — Present', 'Employment', 'STEM Teacher', 'Oyo State Post-Primary Schools Teaching Service Commission (TESCOM)', 'https://oyostate.gov.ng/category/oyo-state-post-primary-schools-teaching-service-commission-tescom/', 'Oyo State', ['Teach Physics, Mathematics, Basic Science and ICT.', 'Use experiments, visual demonstrations and problem-based learning.', 'Run extracurricular coding and robotics; students have earned awards in regional STEM competitions.']),
     ('Jan 2022 — Present', 'Consultancy', 'Lead Consultant', 'Techbase Consultant Services', 'https://techbasengr.com.ng/', 'Ibadan', ['Lead STEM, coding, robotics and technology consultancy for schools and individuals.', 'Design curricula in Python, Scratch, web development, robotics and physical computing.', 'Build school websites, records systems and learning platforms.']),
@@ -172,9 +173,10 @@ def role_item(r, full=True):
     org_html = f'<a href="{link}" target="_blank" rel="noopener noreferrer">{org}<span class="sr-only"> (opens in new tab)</span></a>' if link else org
     body = '<ul class="role__points">' + "".join(f"<li>{p}</li>" for p in points) + "</ul>" if full else ""
     now = " role--now" if "Present" in when else ""
-    start, end = when.split(" — ")
+    start, _, end = when.partition(" — ")
+    end_html = f'<span class="role__end">to {end.replace("Present", "present")}</span>' if end else ""
     return f'''<li class="role{now} reveal">
-            <p class="role__when"><span class="role__start">{start}</span><span class="role__end">to {end.replace("Present", "present")}</span></p>
+            <p class="role__when"><span class="role__start">{start}</span>{end_html}</p>
             <div class="role__card">
               <p class="role__kind">{kind}</p>
               <h3>{title}</h3>
