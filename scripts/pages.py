@@ -185,8 +185,10 @@ def role_item(r, full=True):
 
 
 def figures():
-    data = [("46", "public projects", "projects.html"), ("472", "free lessons and projects in Techbase Academy", "project-techbase.html"),
-            ("7", "flagship platforms", "projects.html#flagship"), ("6", "GitHub accounts and organisations", "projects.html")]
+    data = [("5,000+", "pupils taught", "experience.html"), ("200+", "teachers trained", "experience.html"),
+            ("9", "partner schools and organisations with Techbase", "project-techbase.html"),
+            ("46", "public projects", "projects.html"), ("472", "free lessons and projects in Techbase Academy", "project-techbase.html"),
+            ("7", "flagship platforms", "projects.html#flagship")]
     return '<dl class="figures">' + "".join(
         f'<div class="reveal"><dt>{t}</dt><dd><a href="{h}">{n}</a></dd></div>' for n, t, h in data) + "</dl>"
 
@@ -197,6 +199,26 @@ def cert_card(c):
         link = (f'<p class="creds__link"><a class="link-pill" href="{c["file"]}" data-lightbox="{c["title"]}">View '
                 f'{"letter" if "Programs Associate" in c["title"] else "certificate"}{icon("i-arrow-up-right")}</a></p>')
     return f'<li class="card reveal"><strong>{c["title"]}</strong><small>{c["by"]}</small>{link}</li>'
+
+
+# Excerpts, word for word, from the testimonials published on the Techbase website.
+QUOTES = [
+    ("Our school has partnered with Techbase Consultant Services in recent years, and the impact on our students&#8217; digital and STEM education has been exceptional.",
+     "Mrs Funke Okikiolu", "Proprietress, KBI Schools"),
+    ("Techbase has not only taught my children to code but has nurtured their confidence, creativity, problem-solving abilities, and passion for technology.",
+     "Edith Ahonkhai", "Parent"),
+    ("Techbase Consultant Services has helped our teachers prepare lessons and assessments by introducing practical AI tools for education.",
+     "Mr Adeoti Kolawole", "Principal, ISCGS Iseyin"),
+    ("Joining a training programme with TechBase Consultant Services last December completely transformed my approach to content creation and personal branding.",
+     "Modupe Oladipo", "Food Scientist, International Institute of Tropical Agriculture (IITA)"),
+]
+
+
+def testimonials():
+    items = "".join(f'''<li class="quote reveal"><figure><blockquote><p>{q}</p></blockquote>
+            <figcaption><strong>{n}</strong><span>{r}</span></figcaption></figure></li>''' for q, n, r in QUOTES)
+    return section(head("Testimonials", "What people say about Techbase.") +
+                   f'\n        <ul class="quotes">{items}</ul>\n        <p class="section__more"><a class="text-link" href="https://techbasengr.com.ng/testimonials/" target="_blank" rel="noopener noreferrer">Read them in full on the Techbase website{icon("i-arrow-up-right")}</a></p>')
 
 
 # ---------------------------------------------------------------- home
@@ -284,7 +306,7 @@ def home():
                   f'\n        <p class="section__more">{go("resources.html", "All resources", "text-link")}</p>', sunken=True)
     return dict(title="Babatunde Ayoola Awoyemi | Atmospheric Physicist, STEM Educator, Technology Consultant",
                 desc="Atmospheric physicist, STEM educator and technology consultant in Ibadan, Nigeria: climate research, science education and practical digital platforms.",
-                main=hero + about + expertise + journey + achievements + research_band + projects + edu + creds + res + cta())
+                main=hero + about + expertise + journey + achievements + research_band + projects + testimonials() + edu + creds + res + cta())
 
 
 # ---------------------------------------------------------------- about

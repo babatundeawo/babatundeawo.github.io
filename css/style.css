@@ -1477,7 +1477,7 @@ em { font-style: normal; }
 .feature .chips { margin-bottom: var(--space-3); }
 
 .figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); margin: 0 0 var(--space-7); }
-@media (min-width: 56rem) { .figures { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 56rem) { .figures { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .figures > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; border-top: 2px solid var(--accent); padding-top: var(--space-3); }
 .figures dd { margin: 0; font-family: var(--font-display); font-size: var(--step-5); line-height: 1; color: var(--ink); }
 .figures dt { margin-top: var(--space-2); color: var(--muted); font-size: 0.92rem; }
@@ -1630,6 +1630,16 @@ textarea { resize: vertical; }
 .roles--brief .role__place { display: none; }
 
 
+/* Testimonials */
+.quotes { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 48rem) { .quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.quote { display: grid; padding: var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-1); }
+.quote figure { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-4); margin: 0; }
+.quote blockquote { margin: 0; font-family: var(--font-display); font-size: 1.12rem; line-height: 1.55; color: var(--ink); }
+.quote blockquote::before { content: "\201C"; display: block; height: 1.6rem; font-size: 3rem; line-height: 1; color: var(--accent); }
+.quote figcaption { display: grid; padding-top: var(--space-3); border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--muted); }
+.quote figcaption strong { font-size: 0.95rem; color: var(--ink); }
+
 /* ==========================================================================
    14. Motion: floating shapes, pop-in reveals and sideways scrolling
    ========================================================================== */
@@ -1650,14 +1660,14 @@ textarea { resize: vertical; }
 .swipe-hint { display: none; }
 
 @media (max-width: 40rem) {
-  .showcases, .casegrid, .resources, .areas, .edu-list, .cols, .creds {
+  .showcases, .casegrid, .resources, .areas, .edu-list, .cols, .creds, .quotes {
     display: flex; flex-wrap: nowrap; align-items: stretch; gap: var(--space-4); position: relative;
     overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
     padding-block: var(--space-3) var(--space-4); scrollbar-width: none; min-width: 0; max-width: 100%;
   }
   .showcases::-webkit-scrollbar, .casegrid::-webkit-scrollbar, .resources::-webkit-scrollbar, .areas::-webkit-scrollbar,
-  .edu-list::-webkit-scrollbar, .cols::-webkit-scrollbar, .creds::-webkit-scrollbar { display: none; }
-  .showcases > *, .casegrid > *, .resources > *, .areas > *, .edu-list > *, .cols > *, .creds > * {
+  .edu-list::-webkit-scrollbar, .cols::-webkit-scrollbar, .creds::-webkit-scrollbar, .quotes::-webkit-scrollbar { display: none; }
+  .showcases > *, .casegrid > *, .resources > *, .areas > *, .edu-list > *, .cols > *, .creds > *, .quotes > * {
     flex: 0 0 85%; min-width: 0; scroll-snap-align: start; align-content: start; position: relative;
     padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-md);
     background: var(--surface); box-shadow: var(--shadow-1);
@@ -1672,7 +1682,7 @@ textarea { resize: vertical; }
 @media (max-width: 40rem) {
   .pin { min-width: 0; max-width: 100%; }
   .is-pinned .pin__stick { position: sticky; }
-  .is-pinned :is(.showcases, .casegrid, .resources, .areas, .edu-list, .cols, .creds) { overflow-x: hidden; scroll-snap-type: none; margin-inline: calc(50% - 50vw); padding-inline: calc(50vw - 50%); max-width: none; }
+  .is-pinned :is(.showcases, .casegrid, .resources, .areas, .edu-list, .cols, .creds, .quotes) { overflow-x: hidden; scroll-snap-type: none; margin-inline: calc(50% - 50vw); padding-inline: calc(50vw - 50%); max-width: none; }
   .pin__stick .section__head { margin-bottom: var(--space-3); }
   .pin__stick .section__head h2 { font-size: var(--step-3); }
   /* Shorter project cards, so a whole card fits on the screen while it is held. */

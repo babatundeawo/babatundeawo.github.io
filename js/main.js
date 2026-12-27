@@ -165,7 +165,7 @@
      5. Scroll reveal (with a small stagger inside [data-stagger] groups)
      ====================================================================== */
   /* Card groups that swipe sideways on phones, and the items that pop in. */
-  var SWIPE = ".showcases, .casegrid, .resources, .areas, .edu-list, .cols, .creds";
+  var SWIPE = ".showcases, .casegrid, .resources, .areas, .edu-list, .cols, .creds, .quotes";
   $$(SWIPE + ", .chips").forEach(function (group) {
     Array.prototype.forEach.call(group.children, function (item, index) {
       item.classList.add("reveal");
