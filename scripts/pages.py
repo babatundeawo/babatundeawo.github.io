@@ -223,6 +223,65 @@ def testimonials():
                    f'\n        <ul class="quotes">{items}</ul>\n        <p class="section__more"><a class="text-link" href="https://techbasengr.com.ng/testimonials/" target="_blank" rel="noopener noreferrer">Read them in full on the Techbase website{icon("i-arrow-up-right")}</a></p>')
 
 
+# ---------------------------------------------------------------- gallery
+# Captions describe the activity only. Never name a pupil here.
+ALBUMS = [
+    ("Coding and web development", "Secondary pupils writing Scratch programs and web pages.", [
+        (40, "Building a Scratch maths game as a class"), (21, "Programming a quiz game in Scratch"),
+        (30, "Styling a web page with CSS"), (29, "Writing code in the computer lab"),
+        (32, "A Scratch space game in progress"), (33, "Following a game build on the big screen"),
+        (34, "Debugging together"), (41, "Hands on the keyboard"), (42, "Working it out in a group"),
+        (43, "Concentrating on a task"), (37, "A project team"), (38, "Pair programming"),
+        (36, "A practical session in full swing"), (44, "Girls at work on their laptops"),
+        (35, "A class celebrating"), (39, "End of a lively session"), (3, "Laptop lesson"),
+        (45, "Teaching in a school computer lab"), (46, "Block coding on a desktop computer"),
+        (31, "In the science laboratory"),
+    ]),
+    ("Coding clubs for younger pupils", "Early block coding, mostly in small groups.", [
+        (28, "Coaching a Scratch class"), (27, "Trying out their programs"), (9, "Gathered around the laptops"),
+        (13, "Coding club in session"), (14, "Helping with a Scratch exercise"), (15, "Guiding a group"),
+        (17, "Following a Scratch activity card"), (18, "Sharing laptops"), (10, "A community coding session"),
+    ]),
+    ("Robotics and STEM outreach", "Robotics kits, STEM sessions for girls and community outreach.", [
+        (5, "Building a robotics model"), (4, "Showing off a finished model"), (2, "A whole school group with robotics kits"),
+        (7, "Discussion during a STEM Girls session"), (8, "Introducing robotics"), (6, "STEM Girls presentation"),
+        (11, "A crowded outreach session"),
+    ]),
+    ("Digital skills", "Presentation and computer skills practice.", [
+        (22, "Preparing slides about the planets"), (23, "Researching and presenting"), (1, "Working on solar system slides"),
+        (19, "A planets presentation project"), (20, "Group work on slides"), (24, "Building presentations"),
+        (25, "Slides on transport"), (26, "Learning alongside the class"), (12, "Giving instructions"), (16, "Practice time"),
+    ]),
+]
+HOME_PHOTOS = [28, 40, 5, 22, 34, 39]
+
+
+def shot_link(n, caption, group):
+    base = f"assets/images/gallery/{n:02d}"
+    return (f'<li class="photos__item reveal"><a href="{base}.webp" data-lightbox="{caption}" data-group="{group}">'
+            f'<img src="{base}-480.webp" width="640" height="480" alt="{caption}" loading="lazy" decoding="async"></a></li>')
+
+
+def gallery():
+    total = sum(len(a[2]) for a in ALBUMS)
+    main = page_hero("Gallery", "Teaching in action.",
+                     f"{total} photographs from classrooms, coding clubs and STEM outreach. Tap any photo to enlarge it.",
+                     crumbs=[("index.html", "Home")])
+    for i, (title, lede, shots) in enumerate(ALBUMS):
+        items = "".join(shot_link(n, c, i) for n, c in shots)
+        main += section(head(f"{len(shots)} photos", title) + f'\n        <ul class="photos">{items}</ul>')
+    return dict(title="Gallery | Babatunde Ayoola Awoyemi",
+                desc="Photographs of coding, robotics and STEM sessions taught by Babatunde Ayoola Awoyemi.",
+                main=main + cta())
+
+
+def home_photos():
+    captions = {n: c for _, _, shots in ALBUMS for n, c in shots}
+    items = "".join(shot_link(n, captions[n], "home") for n in HOME_PHOTOS)
+    return section(head("In the classroom", "Teaching in action.") +
+                   f'\n        <ul class="photos photos--home">{items}</ul>\n        <p class="section__more">{go("gallery.html", "See all the photos", "text-link")}</p>')
+
+
 # ---------------------------------------------------------------- home
 def home():
     photo = "assets/images/portrait-office"
@@ -308,7 +367,7 @@ def home():
                   f'\n        <p class="section__more">{go("resources.html", "All resources", "text-link")}</p>', sunken=True)
     return dict(title="Babatunde Ayoola Awoyemi | Atmospheric Physicist, STEM Educator, Technology Consultant",
                 desc="Atmospheric physicist, STEM educator and technology consultant in Ibadan, Nigeria: climate research, science education and practical digital platforms.",
-                main=hero + about + expertise + journey + achievements + research_band + projects + testimonials() + edu + creds + res + cta())
+                main=hero + about + expertise + journey + achievements + research_band + projects + home_photos() + testimonials() + edu + creds + res + cta())
 
 
 # ---------------------------------------------------------------- about
@@ -664,7 +723,7 @@ def offline():
 
 PAGES = {
     "index.html": home, "about.html": about, "expertise.html": expertise, "experience.html": experience,
-    "research.html": research, "projects.html": projects,
+    "research.html": research, "projects.html": projects, "gallery.html": gallery,
     **{f'project-{c["slug"]}.html': case_page(i) for i, c in enumerate(CASES)},
     "resources.html": resources, "credentials.html": credentials, "contact.html": contact,
     "resume.html": resume, "thanks.html": thanks,

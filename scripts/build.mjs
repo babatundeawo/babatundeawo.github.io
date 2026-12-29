@@ -25,7 +25,7 @@ if (site.protocol !== "https:") fail(`SITE_URL must start with https:// (got "${
 const SITE_URL = site.origin + (site.pathname === "/" ? "" : site.pathname.replace(/\/+$/, ""));
 const BASE_PATH = site.pathname === "/" ? "" : site.pathname.replace(/\/+$/, "");
 
-const PAGES = ["index.html", "about.html", "expertise.html", "experience.html", "research.html", "projects.html", "project-techbase.html", "project-kbi.html", "project-termbook.html", "project-raissat.html", "project-kingdom-diplomats.html", "project-global-warming.html", "resources.html", "credentials.html", "contact.html", "resume.html", "thanks.html", "404.html", "offline.html"];
+const PAGES = ["index.html", "about.html", "expertise.html", "experience.html", "research.html", "projects.html", "gallery.html", "project-techbase.html", "project-kbi.html", "project-termbook.html", "project-raissat.html", "project-kingdom-diplomats.html", "project-global-warming.html", "resources.html", "credentials.html", "contact.html", "resume.html", "thanks.html", "404.html", "offline.html"];
 const FILES = [...PAGES, "favicon.ico", "manifest.webmanifest", "robots.txt", "sitemap.xml", "sw.js"];
 const DIRS = ["css", "js", "assets"];
 const ROOT_ABSOLUTE_PAGES = ["404.html", "offline.html"]; // these load from any folder depth, so their links start with "/"

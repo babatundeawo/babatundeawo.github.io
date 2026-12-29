@@ -17,6 +17,7 @@ NAV = [
     ("experience.html", "Experience"),
     ("research.html", "Research"),
     ("projects.html", "Projects"),
+    ("gallery.html", "Gallery"),
     ("resources.html", "Resources"),
 ]
 

@@ -610,20 +610,47 @@
     close.className = "btn btn--ghost btn--small";
     close.textContent = "Close";
     var picture = document.createElement("img");
+    var nav = document.createElement("div");
+    nav.className = "lightbox__nav";
+    var current = 0;
+    var set = [];
+    function show(index) {
+      current = (index + set.length) % set.length;
+      var link = set[current];
+      var thumb = link.querySelector("img");
+      boxTitle.textContent = link.getAttribute("data-lightbox");
+      picture.alt = thumb ? thumb.alt : "Certificate: " + link.getAttribute("data-lightbox");
+      picture.src = link.href;
+    }
+    [["Previous", -1], ["Next", 1]].forEach(function (step) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "btn btn--ghost btn--small";
+      button.textContent = step[0];
+      button.addEventListener("click", function () { show(current + step[1]); });
+      nav.appendChild(button);
+    });
     bar.appendChild(boxTitle);
     bar.appendChild(close);
     box.appendChild(bar);
     box.appendChild(picture);
+    box.appendChild(nav);
     document.body.appendChild(box);
     close.addEventListener("click", function () { box.close(); });
     box.addEventListener("click", function (event) { if (event.target === box) box.close(); });
+    box.addEventListener("keydown", function (event) {
+      if (set.length < 2) return;
+      if (event.key === "ArrowLeft") show(current - 1);
+      if (event.key === "ArrowRight") show(current + 1);
+    });
     certLinks.forEach(function (link) {
       link.addEventListener("click", function (event) {
         if (event.ctrlKey || event.metaKey || event.shiftKey) return;
         event.preventDefault();
-        boxTitle.textContent = link.getAttribute("data-lightbox");
-        picture.alt = "Certificate: " + link.getAttribute("data-lightbox");
-        picture.src = link.href;
+        var group = link.getAttribute("data-group");
+        set = group === null ? [link] : certLinks.filter(function (other) { return other.getAttribute("data-group") === group; });
+        nav.hidden = set.length < 2;
+        show(set.indexOf(link));
         box.showModal();
       });
     });
