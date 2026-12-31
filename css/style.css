@@ -1752,3 +1752,9 @@ textarea { resize: vertical; }
 .photos__item a { display: block; overflow: hidden; border-radius: var(--radius-md); border: 1px solid var(--line); aspect-ratio: 4 / 3; }
 .photos__item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
 .photos__item a:hover img, .photos__item a:focus-visible img { transform: scale(1.04); }
+
+/* Long button labels wrap on narrow phones instead of widening the page. */
+@media (max-width: 24rem) {
+  .btn { white-space: normal; text-align: center; line-height: 1.3; padding-block: 0.6rem; max-width: 100%; }
+}
+.project__badges { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.4rem; }
