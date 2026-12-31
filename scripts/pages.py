@@ -291,10 +291,10 @@ def home():
         <div class="hero__copy">
           <p class="eyebrow hero__enter">Atmospheric physics · STEM education · Technology</p>
           <h1 class="hero__title hero__enter">Science, education and technology, brought together to create <span class="hl">meaningful impact</span>.</h1>
-          <p class="hero__lead hero__enter">I'm Babatunde Ayoola Awoyemi, an atmospheric physicist, STEM educator and technology consultant. My work spans climate research, science education and practical digital solutions that help people, schools and organisations solve real problems.</p>
+          <p class="hero__lead hero__enter">I'm Babatunde Ayoola Awoyemi, an atmospheric physicist whose research focuses on estimating solar irradiance over tropical West Africa from satellite data. I also teach STEM and build digital tools, and I welcome research collaboration.</p>
           <div class="hero__actions hero__enter">
-            {go("projects.html", "Explore my work")}
-            <a class="btn btn--ghost" href="about.html">Get to know me</a>
+            {go("research.html", "Explore my research")}
+            <a class="btn btn--ghost" href="contact.html">Collaborate with me</a>
             <a class="btn btn--text" href="{RESUME_PDF}" download>{icon("i-download")} Download resume</a>
           </div>
         </div>
@@ -367,7 +367,7 @@ def home():
                   f'\n        <p class="section__more">{go("resources.html", "All resources", "text-link")}</p>', sunken=True)
     return dict(title="Babatunde Ayoola Awoyemi | Atmospheric Physicist, STEM Educator, Technology Consultant",
                 desc="Atmospheric physicist, STEM educator and technology consultant in Ibadan, Nigeria: climate research, science education and practical digital platforms.",
-                main=hero + about + expertise + journey + achievements + research_band + projects + home_photos() + testimonials() + edu + creds + res + cta())
+                main=hero + about + research_band + expertise + journey + achievements + projects + home_photos() + testimonials() + edu + creds + res + cta())
 
 
 # ---------------------------------------------------------------- about
