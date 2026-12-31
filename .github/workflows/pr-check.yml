@@ -33,6 +33,9 @@ jobs:
       - name: Check links, manifest, service worker and security rules
         run: node scripts/check-site.mjs dist
 
+      - name: Check that project live addresses answer (report only)
+        run: node scripts/check-live.mjs
+
       - name: Attach the built site as a download
         uses: actions/upload-artifact@v7
         with:

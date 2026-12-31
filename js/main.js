@@ -183,6 +183,8 @@
     function update() {
       var max = list.scrollWidth - list.clientWidth;
       hint.classList.toggle("is-off", max < 8);
+      /* A sideways-scrolling list must be reachable by keyboard. */
+      if (max < 8) list.removeAttribute("tabindex"); else list.setAttribute("tabindex", "0");
       bar.style.setProperty("--p", max > 0 ? (0.2 + 0.8 * list.scrollLeft / max).toFixed(3) : 1);
     }
     list.addEventListener("scroll", update, { passive: true });

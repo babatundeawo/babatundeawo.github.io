@@ -536,7 +536,10 @@ def projects():
             if live:
                 links += ext(live, "Live site", "link-pill" if case else "link-pill link-pill--primary")
             links += ext(p["repo"], "Source")
-            badge = '<span class="badge badge--live">Live</span>' if live else '<span class="badge">Code</span>'
+            badge = '<span class="badge badge--live">Live</span>' if live else '<span class="badge">Source only</span>'
+            kind = "Featured" if tier["id"] == "flagship" else p.get("kind", "")
+            if kind:
+                badge = f'<span class="project__badges"><span class="badge">{kind}</span>{badge}</span>'
             chips = "".join(f"<li>{e(t)}</li>" for t in p["tags"])
             cards += f'''<li data-account="{p["account"]}" data-tags="{e("|".join(p["tags"]))}" data-rank="{p["rank"]}" data-name="{e(p["title"])}"{" data-featured" if p["tier"] == "flagship" else ""}>
             <article class="card project">
@@ -572,7 +575,7 @@ def projects():
         <p class="results-status" data-status role="status" aria-live="polite"></p>
       </div>'''
     main = page_hero("Projects", "What I've built, most important first.",
-                     f'{len(data["projects"])} public projects across six GitHub accounts. Platforms serving schools, organisations and communities come first.')
+                     f'{len(data["projects"])} public projects across six GitHub accounts. Platforms serving schools, organisations and communities come first. Live links last checked {data["liveLastChecked"]}.')
     main += section(head("Case studies", "Six worth a closer look") + "\n        " +
                     '<ul class="casegrid">' + "".join(
                         f'<li class="reveal"><a href="project-{c["slug"]}.html">{desktop(c)}<span class="casegrid__name">{c["name"]}</span><span class="casegrid__line">{c["line"]}</span></a></li>' for c in CASES) + "</ul>",
@@ -638,7 +641,7 @@ def resources():
     return dict(title="Resources | Babatunde Ayoola Awoyemi",
                 desc="Free lessons, teacher tools, climate education, essays and guides published by Babatunde Ayoola Awoyemi.",
                 main=page_hero("Resources", "Ideas, resources and knowledge worth sharing.", "Free to use. Each opens on its own site.") +
-                section(resource_list(RESOURCES)) + cta("Want something like this for your school or group?", "Tell me what your teachers, learners or members struggle with."))
+                section('<h2 class="sr-only">All resources</h2>\n        ' + resource_list(RESOURCES)) + cta("Want something like this for your school or group?", "Tell me what your teachers, learners or members struggle with."))
 
 
 # ---------------------------------------------------------------- credentials
