@@ -42,7 +42,7 @@ No Critical or High findings in what was checked.
 - Accessibility: axe-core (WCAG A/AA and best practice) on 20 pages, at 320px and 1280px, light and dark: no violations after the fixes.
 - SEO: every indexable page has a title, description, canonical link and one `h1`. 404, offline and thank-you pages have no canonical link.
 - Content, UI: labels added for featured, experiment and learning exercise projects.
-- Reliability: all 41 live project addresses answered 200 on 31 December 2026.
+- Reliability: all 40 live project addresses answered 200 on 31 December 2026.
 - Maintainability, deployment, cost: unchanged architecture; GitHub Pages; no paid services.
 - Data integrity: no stored visitor data.
 
