@@ -9,7 +9,7 @@ async function check(p) {
     try {
       const res = await fetch(p.live, { signal: AbortSignal.timeout(20000) });
       result = `${res.status} ${res.url}`;
-      await res.body?.cancel();
+      await res.body?.cancel().catch(() => {}); // the status is already known
       if (res.ok) break;
     } catch (err) {
       result = `error ${err.cause?.code || err.name}`;
