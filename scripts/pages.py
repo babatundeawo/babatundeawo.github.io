@@ -575,7 +575,7 @@ def projects():
         <p class="results-status" data-status role="status" aria-live="polite"></p>
       </div>'''
     main = page_hero("Projects", "What I've built, most important first.",
-                     f'{len(data["projects"])} public projects across six GitHub accounts. Platforms serving schools, organisations and communities come first.')
+                     f'{len(data["projects"])} public projects across six GitHub accounts. Platforms serving schools, organisations and communities come first. Live links last checked {data["liveLastChecked"]}.')
     main += section(head("Case studies", "Six worth a closer look") + "\n        " +
                     '<ul class="casegrid">' + "".join(
                         f'<li class="reveal"><a href="project-{c["slug"]}.html">{desktop(c)}<span class="casegrid__name">{c["name"]}</span><span class="casegrid__line">{c["line"]}</span></a></li>' for c in CASES) + "</ul>",
