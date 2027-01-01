@@ -189,7 +189,7 @@ def role_item(r, full=True):
 def figures():
     data = [("5,000+", "pupils taught", "experience.html"), ("200+", "teachers trained", "experience.html"),
             ("11", "partner schools and organisations with Techbase", "project-techbase.html"),
-            ("46", "public projects", "projects.html"), ("472", "free lessons and projects in Techbase Academy", "project-techbase.html"),
+            ("47", "public projects", "projects.html"), ("472", "free lessons and projects in Techbase Academy", "project-techbase.html"),
             ("7", "flagship platforms", "projects.html#flagship")]
     return '<dl class="figures">' + "".join(
         f'<div class="reveal"><dt>{t}</dt><dd><a href="{h}">{n}</a></dd></div>' for n, t, h in data) + "</dl>"
@@ -349,7 +349,7 @@ def home():
         </div>''', cls="band-section")
     projects = section(head("Selected projects", "Built to be used.") + "\n        " +
                        '<div class="showcases">' + "".join(showcase(c) for c in CASES) + '</div>' +
-                       f'\n        <p class="section__more">{go("projects.html", "See all 46 projects")}</p>', sunken=False)
+                       f'\n        <p class="section__more">{go("projects.html", "See all 47 projects")}</p>', sunken=False)
     edu = section(f'''<div class="split">
           {head("Education", "The foundation behind my work.")}
           <ol class="edu-list">
