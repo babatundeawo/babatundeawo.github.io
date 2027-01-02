@@ -665,19 +665,19 @@ def credentials():
 # ---------------------------------------------------------------- contact
 def contact():
     body = section(f'''<div class="contact">
-          <form class="card form reveal" action="https://formsubmit.co/{EMAIL}" method="POST">
+          <form class="card form reveal" action="https://api.web3forms.com/submit" method="POST">
             <h2>Send a message</h2>
-            <input type="hidden" name="_subject" value="New message from your portfolio">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_next" value="{SITE}thanks.html">
-            <p class="sr-only" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></p>
+            <input type="hidden" name="access_key" value="8d9e1cbc-70a8-4f37-80a9-7eb60dedc766">
+            <input type="hidden" name="subject" value="New message from your portfolio">
+            <input type="hidden" name="redirect" value="{SITE}thanks.html">
+            <p class="sr-only" aria-hidden="true"><label>Leave this empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></p>
             <label>Your name <input type="text" name="name" autocomplete="name" required maxlength="100"></label>
             <label>Your email <input type="email" name="email" autocomplete="email" required maxlength="160"></label>
             <label>What is it about?
               <select name="topic"><option>Research collaboration or study</option><option>School or education project</option><option>Website or platform</option><option>Training or speaking</option><option>Something else</option></select></label>
             <label>Message <textarea name="message" rows="6" required maxlength="3000"></textarea></label>
             <button class="btn btn--primary" type="submit">Send message</button>
-            <p class="note">Your message is delivered by <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">FormSubmit</a>, which may ask you to confirm you are not a robot.</p>
+            <p class="note">Your message is delivered by <a href="https://web3forms.com/" target="_blank" rel="noopener noreferrer">Web3Forms</a>.</p>
           </form>
           <div class="contact__card reveal">
             <h2>Or reach me directly</h2>

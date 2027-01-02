@@ -182,7 +182,7 @@ PERSON = {
 
 def page(name, title, desc, main, crumb=None, root=False, noindex=False, main_class="", ld=None):
     pre = "/" if root else ""
-    form = "'self' https://formsubmit.co" if name == "contact.html" else "'none'"
+    form = "'self' https://api.web3forms.com" if name == "contact.html" else "'none'"
     csp = ("default-src 'self'; script-src 'self' 'sha256-34yN/0HLWdiUbCt1qwoA4f6y437marJyNK51BWop+4I='; style-src 'self'; "
            "img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; "
            f"base-uri 'self'; form-action {form}; object-src 'none'; upgrade-insecure-requests")
