@@ -477,7 +477,8 @@ def research():
         "Remote sensing and data assimilation", "Solar irradiance variability", "Vegetation and atmosphere interactions",
         "Carbon and methane dynamics", "Climate extremes", "Renewable energy and climate"])
     main = page_hero("Research", "Exploring the science behind our atmosphere.",
-                     "Atmospheric radiation, satellite data and renewable energy, with a focus on tropical West Africa.")
+                     "Atmospheric radiation, satellite data and renewable energy, with a focus on tropical West Africa.",
+                     after=f'\n        <div class="hero__actions">{go("#invite", "Invite me to a project")}</div>')
     main += section(f'''<div class="split">
           {head("M.Sc. research", "Sunlight through a cloudy sky")}
           <div class="prose reveal">
@@ -509,7 +510,14 @@ def research():
         <p class="note">These studies are unpublished manuscripts.</p>''', ident="studies")
     main += section(head("Interests", "Where I want to work next", "I am interested in doctoral study and research collaboration in these areas.") +
                     f'\n        <ul class="chips">{interests}</ul>', sunken=True)
-    main += cta("Working on a related question?", "I welcome research collaborations and doctoral opportunities in atmospheric radiation, remote sensing, renewable energy and climate.")
+    mail = (f"mailto:{EMAIL}?subject=Project%20invitation&amp;body=Project%20title%3A%0AThe%20question%3A%0A"
+            "Data%20or%20methods%3A%0AThe%20role%20you%20have%20in%20mind%3A%0ATimeline%3A%0A")
+    main += section(head("Collaborate", "Invite me to a project", "If your work touches atmospheric radiation, remote sensing, renewable energy or climate, I would like to hear about it.", ident="invite-title") + f'''
+        <div class="two">
+          <article class="card reveal"><h3>What I can bring</h3><ul class="ticks"><li>Satellite data processing (MODIS) with Ferret and MATLAB</li><li>Solar irradiance modelling under clear and cloudy skies</li><li>Checking estimates against ground measurements</li><li>Fitting wind-speed distributions for energy studies</li></ul></article>
+          <article class="card reveal"><h3>What to send</h3><ul class="ticks"><li>The question you are working on</li><li>The data or methods involved</li><li>The role you have in mind for me</li><li>Your timeline</li></ul></article>
+        </div>
+        <div class="hero__actions">{go("contact.html", "Invite me to a project")}<a class="btn btn--ghost" href="{mail}">Email the invitation</a></div>''', ident="invite")
     return dict(title="Research | Babatunde Ayoola Awoyemi",
                 desc="Atmospheric physics research: estimating all-sky direct solar irradiance over Nigeria from MODIS satellite data, wind energy statistics and solar dynamics.",
                 main=main)
