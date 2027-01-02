@@ -8,10 +8,10 @@ flowchart LR
   D[scripts/ + data/projects.json] -->|generate.py| H[HTML pages]
   H -->|build.mjs, check-site.mjs| P[GitHub Pages]
   P --> V[Visitor browser]
-  V -->|contact form only| F[FormSubmit]
+  V -->|contact form only| F[Web3Forms]
 ```
 
-Trust boundary: the site has no server, database or sign-in of its own. The only visitor data leaves through the contact form to FormSubmit.
+Trust boundary: the site has no server, database or sign-in of its own. The only visitor data leaves through the contact form to Web3Forms.
 
 Map: `scripts/pages.py` (content), `scripts/shell.py` (layout), `js/main.js` (interaction), `js/pwa.js` and `sw.js` (offline), `.github/workflows/` (checks and deployment).
 
